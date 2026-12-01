@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { TESTIMONIALS } from "../../data/testimonials";
 import { Section } from "../layout/Section";
@@ -36,7 +36,7 @@ function ChevronRightIcon() {
   );
 }
 
-export function Testimonials() {
+export function Testimonials({ id = "testimonials", header }: { id?: string; header?: ReactNode }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   /* Duplicate so arrows can advance past the first set */
   const slides = [...TESTIMONIALS, ...TESTIMONIALS];
@@ -62,9 +62,9 @@ export function Testimonials() {
   const atEnd = offset >= Math.max(0, (slides.length - 1) * getStep());
 
   return (
-    <Section id="testimonials" className={styles.section}>
+    <Section id={id} className={styles.section}>
       <div className={styles.inner}>
-        <div className={styles.header}>
+        {header ?? <div className={styles.header}>
           <motion.div
             className={styles.heading}
             initial={{ opacity: 0, y: 14 }}
@@ -86,7 +86,7 @@ export function Testimonials() {
             outcomes that happen when you stop studying for exams and start
             training for real life.
           </motion.p>
-        </div>
+        </div>}
 
         {/*
           Clip only — no overflow-x:auto scrollport, so vertical page

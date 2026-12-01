@@ -1,4 +1,5 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import '../components/career/fonts.css';
 import { Header } from '../components/layout/Header';
@@ -6,7 +7,7 @@ import { AnnouncementBanner } from '../components/layout/AnnouncementBanner';
 import { Footer } from '../components/layout/Footer';
 import { ContactForm } from '../components/contact/ContactForm';
 import { SkillIndiaLogo } from '../components/accreditation/Logos';
-import { TESTIMONIALS, TESTIMONIAL_COMPANIES } from '../data/testimonials';
+import { Testimonials } from '../components/sections/Testimonials';
 import { FAQ_ITEMS } from '../data/faq';
 import s from './WhySkipperXPage.module.css';
 
@@ -40,8 +41,124 @@ const faqs = [
 function Label({ children }: { children: React.ReactNode }) { return <span className={s.label}>● {children}</span>; }
 function Check() { return <span className={s.check} aria-hidden="true">✓</span>; }
 
+const manifestoWords = [
+  { text: 'Skip', tone: 'muted', x: -60, y: -40 },
+  { text: 'the', tone: 'muted', x: 40, y: 35 },
+  { text: 'lectures.', tone: 'muted', x: -50, y: 30 },
+  { text: 'Ship', tone: 'solid', x: 55, y: -35 },
+  { text: 'the', tone: 'solid', x: -45, y: 45 },
+  { text: 'work.', tone: 'accent', x: 0, y: -55 },
+  { text: 'Learn', tone: 'muted', x: -55, y: 30 },
+  { text: 'from', tone: 'muted', x: 50, y: -40 },
+  { text: 'people', tone: 'muted', x: -35, y: -30 },
+  { text: 'who', tone: 'muted', x: 60, y: 40 },
+  { text: 'already', tone: 'muted', x: -45, y: -35 },
+  { text: 'have.', tone: 'muted', x: 40, y: 50 },
+] as const;
+
+function Manifesto() {
+  const reduceMotion = useReducedMotion();
+
+  return <section className={s.manifesto} aria-label="Skip the lectures. Ship the work. Learn from people who already have.">
+    <p>
+      {manifestoWords.map((word, index) => <motion.span
+        key={`${word.text}-${index}`}
+        className={word.tone === 'accent' ? s.manifestoAccent : word.tone === 'solid' ? s.manifestoEmphasis : s.manifestoMuted}
+        initial={reduceMotion ? false : { opacity: 0, filter: 'blur(10px)', x: word.x, y: word.y, scale: 0.75 }}
+        whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      >{word.text}</motion.span>)}
+    </p>
+  </section>;
+}
+
+function TeachingSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const intro = introRef.current;
+    const root = stackRef.current;
+    if (!section || !intro || !root) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = () => [...root.querySelectorAll<HTMLElement>('[data-stack]')];
+    const update = () => {
+      const items = cards();
+      intro.style.transform = '';
+      items.forEach(card => { card.style.transform = ''; });
+      if (reduce) return;
+      const desktop = window.innerWidth >= 768;
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-offset')) || 124;
+      const stickAt = header + 8;
+      const parentBottom = root.getBoundingClientRect().bottom;
+      if (desktop) {
+        const introTop = intro.getBoundingClientRect().top;
+        const introHeight = intro.getBoundingClientRect().height;
+        const introShift = Math.min(Math.max(0, stickAt - introTop), Math.max(0, parentBottom - introTop - introHeight));
+        intro.style.transform = introShift ? `translateY(${introShift}px)` : '';
+      }
+      items.forEach((card, index) => {
+        const top = card.getBoundingClientRect().top;
+        const shift = Math.min(Math.max(0, stickAt + index * 12 - top), Math.max(0, parentBottom - top - card.offsetHeight));
+        card.style.transform = shift ? `translateY(${shift}px)` : '';
+      });
+    };
+    update();
+    const scroller = document.scrollingElement ?? document.documentElement;
+    scroller.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      scroller.removeEventListener('scroll', update);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  return <section className={`${s.container} ${s.teaching}`} ref={sectionRef}>
+    <div className={s.teachingIntro} ref={introRef}>
+      <Label>How we teach</Label>
+      <h2>Four ideas behind<br />every program</h2>
+      <p>Whichever track you choose, these principles shape how each week is designed, taught and reviewed.</p>
+      <Link className={s.button} to="/career-paths">Find your track <span>→</span></Link>
+    </div>
+    <div className={s.principles} ref={stackRef}>
+      {principles.map(([image, title, description], index) => <div key={title} className={s.principleStack} data-stack style={{ '--stack-index': index + 1 } as CSSProperties}>
+        <article className={s.principle}>
+          <img loading="lazy" src={asset(`teach-${image}`)} alt={title} />
+          <div><span className={s.number}>0{index + 1}</span><h3>{title}</h3><p>{description}</p></div>
+        </article>
+      </div>)}
+    </div>
+  </section>;
+}
+
+function ChevronDownIcon() {
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
+}
+
+function WhyFAQItem({ item, index, open, onToggle }: { item: typeof faqs[number]; index: number; open: boolean; onToggle: () => void }) {
+  const panelId = `why-faq-panel-${index}`;
+  const buttonId = `why-faq-button-${index}`;
+
+  return <article className={s.faqItem}>
+    <button id={buttonId} className={s.faqTrigger} type="button" aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
+      <span className={`${s.faqQuestion} ${open ? s.faqQuestionOpen : ''}`}>{item.q}</span>
+      <motion.span className={`${s.faqIcon} ${open ? s.faqIconOpen : ''}`} animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.24, ease: 'easeOut' }}>
+        <ChevronDownIcon />
+      </motion.span>
+    </button>
+    <motion.div id={panelId} role="region" aria-labelledby={buttonId} aria-hidden={!open} className={s.faqPanel} initial={false} animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }} transition={{ duration: 0.28, ease: 'easeOut' }}>
+      <p>{item.a}</p>
+    </motion.div>
+  </article>;
+}
+
 export function WhySkipperXPage() {
-  const [slide, setSlide] = useState(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   return <div className={`page ${s.page}`}>
     <AnnouncementBanner /><Header />
     <main>
@@ -53,13 +170,11 @@ export function WhySkipperXPage() {
         </div>
         <div className={s.heroPhotos}><img src={asset('hero-classroom')} alt="A live classroom session" /><img src={asset('hero-team')} alt="Students collaborating on a project" /><img src={asset('hero-library')} alt="Builders working together in a library" /></div>
       </section>
-      <div className={s.manifesto}>Skip the lectures. <strong>Ship the <em>work.</em></strong> Learn<br className={s.desktopBreak} /> from people who already have.</div>
+      <Manifesto />
       <section className={`${s.container} ${s.comparison}`}><Label>Side by side</Label><h2>Typical online course vs SkipperX</h2>
         <div className={s.tableWrap}><table><thead><tr><th aria-label="Comparison criterion" /><th>Typical course</th><th>SkipperX</th></tr></thead><tbody>{comparison.map(([title, typical, skipper]) => <tr key={title}><th scope="row">{title}</th><td>{typical}</td><td><div><Check />{skipper}</div></td></tr>)}</tbody></table></div>
       </section>
-      <section className={`${s.container} ${s.teaching}`}><div className={s.teachingIntro}><Label>How we teach</Label><h2>Four ideas behind<br />every program</h2><p>Whichever track you choose, these principles shape how each week is designed, taught and reviewed.</p><Link className={s.button} to="/career-paths">Find my Track <span>✧</span></Link></div>
-        <div className={s.principles}>{principles.map(([image, title, description], i) => <article className={s.principle} key={title}><img loading="lazy" src={asset(`teach-${image}`)} alt={title} /><div><span className={s.number}>0{i + 1}</span><h3>{title}</h3><p>{description}</p></div></article>)}</div>
-      </section>
+      <TeachingSection />
       <section className={`${s.container} ${s.cohort}`} id="community"><div className={s.sectionHead}><div><Label>Inside SkipperX</Label><h2>What a cohort feels like</h2></div><p>Live builds, honest critiques, late-night launches and demo days with people who get it.</p></div>
         <div className={s.gallery}>{[['cohort-demo-days', 'Demo days'], ['cohort-live-builds', 'Live build sessions'], ['cohort-mentor-reviews', 'Mentor reviews'], ['cohort-meetups', 'Cohort meetups']].map(([image, title]) => <figure key={image}><img loading="lazy" src={asset(image)} alt={title} /><figcaption>{title}</figcaption></figure>)}</div>
       </section>
@@ -68,13 +183,9 @@ export function WhySkipperXPage() {
         <article><Check /><h3>Built for the real world</h3><p>A credential that works beyond the classroom - recognised where it matters.</p><ul><li>Recognised by 500+ hiring partners across India.</li><li>DiceID lets any recruiter verify your skills online in seconds.</li></ul></article>
         <article><Check /><h3>Google &amp; Startup India certified</h3><p>Recognized by Google for Education and Startup India — credentials that carry weight beyond the classroom.</p><div className={s.logos}><div><img src={asset('recognition-startup-india')} alt="Startup India" /></div><div><img src={asset('recognition-google')} alt="Google for Education Partner" /></div></div></article>
       </div></section>
-      <section className={`${s.container} ${s.voices}`}><div className={s.sectionHead}><div><Label>Student voices</Label><h2>Don’t take our word for it.</h2></div><p>These aren't success stories we picked. They're the kind of outcomes that happen when you stop studying for exams and start training for real life.</p></div>
-        <div className={s.testimonials}>{Array.from({ length: 4 }, (_, i) => { const t = TESTIMONIALS[(slide + (i === 3 ? 1 : i)) % TESTIMONIALS.length]; return <article key={i} style={{ '--accent': t.trackColor } as CSSProperties}><span className={s.quote} aria-hidden="true">“</span><p>{t.quote}</p><span className={s.trackBadge}>{t.role} · {t.track}</span><div className={s.author}><span>{t.name[0]}</span><strong>{t.name}</strong></div></article>; })}</div>
-        <div className={s.carouselControls}><button aria-label="Previous testimonials" onClick={() => setSlide((slide + 2) % 3)}>‹</button><button aria-label="Next testimonials" onClick={() => setSlide((slide + 1) % 3)}>›</button></div>
-        <p className={s.companyLabel}>Our students are building and working at</p><div className={s.companies}>{TESTIMONIAL_COMPANIES.map(name => <span key={name}>{name}</span>)}</div>
-      </section>
+      <Testimonials id="student-voices" header={<div className={s.sectionHead}><div><Label>Student voices</Label><h2>Don’t take our word for it.</h2></div><p>These aren't success stories we picked. They're the kind of outcomes that happen when you stop studying for exams and start training for real life.</p></div>} />
       <section className={`${s.container} ${s.tracks}`} id="programs"><Label>Is this for you?</Label><h2>Built for three kinds of people</h2><div className={s.trackGrid}>{tracks.map(([key, title, description, color]) => <article key={key} style={{ '--accent': color } as CSSProperties}><img loading="lazy" src={asset(`track-${key}`)} alt={`${title} track`} /><div><span className={s.trackLine} /><h3>{title}</h3><p>{description}</p><Link to={`/career-paths#${key}`}>See Programs <span>→</span></Link></div></article>)}</div></section>
-      <section className={`${s.container} ${s.faq}`}><div className={s.sectionHead}><div><Label>Questions? Answered.</Label><h2>Before you <em>apply.</em></h2></div><p>We get it — committing to a program is a real decision. These are the questions every serious applicant asks. If yours isn't here, we're one message away.</p></div><div className={s.questions}>{faqs.map(item => <details key={item.q}><summary>{item.q}<span aria-hidden="true">⌄</span></summary><p>{item.a}</p></details>)}</div><a className={s.button} href="#contact">Still got questions ?</a></section>
+      <section className={`${s.container} ${s.faq}`}><div className={s.sectionHead}><div><Label>Questions? Answered.</Label><h2>Before you <em>apply.</em></h2></div><p>We get it — committing to a program is a real decision. These are the questions every serious applicant asks. If yours isn't here, we're one message away.</p></div><div className={s.questions}>{faqs.map((item, index) => <WhyFAQItem key={item.q} item={item} index={index} open={openFaq === index} onToggle={() => setOpenFaq(openFaq === index ? null : index)} />)}</div><a className={s.button} href="#contact">Still have questions? Talk to us <span>→</span></a></section>
       <section className={`${s.enroll} ${s.container}`} id="contact"><p className={s.enrollLabel}>07 — Enroll</p><h2>Your next chapter <em>starts here.</em></h2><p>Drop your details — our team will reach out with everything you need to begin.</p><div className={s.form}><ContactForm /></div></section>
     </main><Footer />
   </div>;
