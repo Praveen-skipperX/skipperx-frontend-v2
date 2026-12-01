@@ -96,42 +96,54 @@ function TeachingSection() {
   const stackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
     const intro = introRef.current;
     const root = stackRef.current;
-    if (!section || !intro || !root) return;
+    if (!intro || !root) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cards = () => [...root.querySelectorAll<HTMLElement>('[data-stack]')];
-    const update = () => {
-      const items = cards();
-      intro.style.transform = '';
-      items.forEach(card => { card.style.transform = ''; });
-      if (reduce) return;
-      const desktop = window.innerWidth >= 768;
-      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-offset')) || 124;
-      const stickAt = header + 8;
-      const parentBottom = root.getBoundingClientRect().bottom;
-      if (desktop) {
-        const introTop = intro.getBoundingClientRect().top;
-        const introHeight = intro.getBoundingClientRect().height;
-        const introShift = Math.min(Math.max(0, stickAt - introTop), Math.max(0, parentBottom - introTop - introHeight));
-        intro.style.transform = introShift ? `translateY(${introShift}px)` : '';
+    const layoutTop = (el: HTMLElement) => {
+      let y = 0;
+      let node: HTMLElement | null = el;
+      while (node) {
+        y += node.offsetTop;
+        node = node.offsetParent as HTMLElement | null;
       }
-      items.forEach((card, index) => {
-        const top = card.getBoundingClientRect().top;
-        const shift = Math.min(Math.max(0, stickAt + index * 12 - top), Math.max(0, parentBottom - top - card.offsetHeight));
-        card.style.transform = shift ? `translateY(${shift}px)` : '';
-      });
+      return y;
+    };
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const items = [...root.querySelectorAll<HTMLElement>('[data-stack]')];
+      if (reduce) {
+        intro.style.transform = '';
+        items.forEach(card => { card.style.transform = ''; });
+        return;
+      }
+      const scroller = document.scrollingElement ?? document.documentElement;
+      const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 92;
+      const stickAt = headerBottom + 8;
+      const limit = layoutTop(root) + root.offsetHeight;
+      const place = (el: HTMLElement, target: number) => {
+        const shift = Math.round(Math.min(Math.max(0, scroller.scrollTop + target - layoutTop(el)), Math.max(0, limit - layoutTop(el) - el.offsetHeight)));
+        const next = shift ? `translateY(${shift}px)` : '';
+        if (el.style.transform !== next) el.style.transform = next;
+      };
+      if (window.innerWidth >= 768) place(intro, stickAt);
+      else if (intro.style.transform) intro.style.transform = '';
+      items.forEach((card, index) => place(card, stickAt + index * 12));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
     update();
     const scroller = document.scrollingElement ?? document.documentElement;
-    scroller.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
-      scroller.removeEventListener('scroll', update);
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      scroller.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, []);
 
