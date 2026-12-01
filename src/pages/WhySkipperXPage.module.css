@@ -401,6 +401,7 @@
 }
 
 .cohort {
+  padding-top:80px;
   padding-bottom:136px;
   scroll-margin-top:150px;
 }
@@ -1011,6 +1012,7 @@
     margin-top:18px;
   }
   .cohort {
+    padding-top:0;
     padding-bottom:80px;
   }
   .gallery {

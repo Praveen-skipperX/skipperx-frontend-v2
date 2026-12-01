@@ -58,18 +58,35 @@ const manifestoWords = [
 
 function Manifesto() {
   const reduceMotion = useReducedMotion();
+  const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px)');
+    const update = () => setPhone(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   return <section className={s.manifesto} aria-label="Skip the lectures. Ship the work. Learn from people who already have.">
-    <p>
+    <motion.p
+      initial={reduceMotion ? false : 'hidden'}
+      whileInView="show"
+      viewport={{ once: true, amount: phone ? 0.8 : 0.45, margin: phone ? '0px 0px -22% 0px' : '0px' }}
+      variants={{
+        hidden: {},
+        show: { transition: { staggerChildren: 0.045 } },
+      }}
+    >
       {manifestoWords.map((word, index) => <motion.span
         key={`${word.text}-${index}`}
         className={word.tone === 'accent' ? s.manifestoAccent : word.tone === 'solid' ? s.manifestoEmphasis : s.manifestoMuted}
-        initial={reduceMotion ? false : { opacity: 0, filter: 'blur(10px)', x: word.x, y: word.y, scale: 0.75 }}
-        whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.6 }}
+        variants={{
+          hidden: { opacity: 0, filter: 'blur(10px)', x: word.x, y: word.y, scale: 0.75 },
+          show: { opacity: 1, filter: 'blur(0px)', x: 0, y: 0, scale: 1 },
+        }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >{word.text}</motion.span>)}
-    </p>
+    </motion.p>
   </section>;
 }
 
