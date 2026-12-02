@@ -89,6 +89,37 @@
   opacity: 1;
 }
 
+/* Coral reads pale at the same intensity, so this track's top glow stays a little quieter. */
+.card[data-track="Entrepreneurs"] .topBloom {
+  background: radial-gradient(
+    ellipse 70% 100% at 50% 0%,
+    rgb(var(--track-rgb) / 0.32) 0%,
+    rgb(var(--track-rgb) / 0.1) 50%,
+    transparent 75%
+  );
+}
+
+.card[data-track="Entrepreneurs"] .topEdge {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(var(--track-rgb) / 0.12) 15%,
+    rgb(var(--track-rgb) / 0.55) 40%,
+    rgb(var(--track-rgb) / 0.55) 60%,
+    rgb(var(--track-rgb) / 0.12) 85%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px 0 rgb(var(--track-rgb) / 0.18);
+}
+
+.card[data-track="Entrepreneurs"]:hover {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--track-rgb) / 0.035) 0%,
+    transparent 100%
+  ), #050505;
+}
+
 .quoteMark,
 .quote,
 .badge,

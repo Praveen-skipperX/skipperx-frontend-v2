@@ -5,7 +5,7 @@ import '../components/career/fonts.css';
 import { Header } from '../components/layout/Header';
 import { AnnouncementBanner } from '../components/layout/AnnouncementBanner';
 import { Footer } from '../components/layout/Footer';
-import { ContactForm } from '../components/contact/ContactForm';
+import { Contact } from '../components/sections/Contact';
 import { SkillIndiaLogo } from '../components/accreditation/Logos';
 import { Testimonials } from '../components/sections/Testimonials';
 import { FAQ_ITEMS } from '../data/faq';
@@ -58,20 +58,25 @@ const manifestoWords = [
 
 function Manifesto() {
   const reduceMotion = useReducedMotion();
-  const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 767px)');
-    const update = () => setPhone(media.matches);
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
+    const section = sectionRef.current;
+    if (!section || reduceMotion) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      setVisible(true);
+      observer.disconnect();
+    }, { threshold: 0.6, rootMargin: '0px 0px -32% 0px' });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [reduceMotion]);
 
-  return <section className={s.manifesto} aria-label="Skip the lectures. Ship the work. Learn from people who already have.">
+  return <section ref={sectionRef} className={s.manifesto} aria-label="Skip the lectures. Ship the work. Learn from people who already have.">
     <motion.p
       initial={reduceMotion ? false : 'hidden'}
-      whileInView="show"
-      viewport={{ once: true, amount: phone ? 0.8 : 0.45, margin: phone ? '0px 0px -22% 0px' : '0px' }}
+      animate={reduceMotion || visible ? 'show' : 'hidden'}
       variants={{
         hidden: {},
         show: { transition: { staggerChildren: 0.045 } },
@@ -215,7 +220,7 @@ export function WhySkipperXPage() {
       <Testimonials id="student-voices" header={<div className={s.sectionHead}><div><Label>Student voices</Label><h2>Don’t take our word for it.</h2></div><p>These aren't success stories we picked. They're the kind of outcomes that happen when you stop studying for exams and start training for real life.</p></div>} />
       <section className={`${s.container} ${s.tracks}`} id="programs"><Label>Is this for you?</Label><h2>Built for three kinds of people</h2><div className={s.trackGrid}>{tracks.map(([key, title, description, color]) => <article key={key} style={{ '--accent': color } as CSSProperties}><img loading="lazy" src={asset(`track-${key}`)} alt={`${title} track`} /><div><span className={s.trackLine} /><h3>{title}</h3><p>{description}</p><Link to={`/career-paths#${key}`}>See Programs <span>→</span></Link></div></article>)}</div></section>
       <section className={`${s.container} ${s.faq}`}><div className={s.sectionHead}><div><Label>Questions? Answered.</Label><h2>Before you <em>apply.</em></h2></div><p>We get it — committing to a program is a real decision. These are the questions every serious applicant asks. If yours isn't here, we're one message away.</p></div><div className={s.questions}>{faqs.map((item, index) => <WhyFAQItem key={item.q} item={item} index={index} open={openFaq === index} onToggle={() => setOpenFaq(openFaq === index ? null : index)} />)}</div><a className={s.button} href="#contact">Still have questions? Talk to us <span>→</span></a></section>
-      <section className={`${s.enroll} ${s.container}`} id="contact"><p className={s.enrollLabel}>07 — Enroll</p><h2>Your next chapter <em>starts here.</em></h2><p>Drop your details — our team will reach out with everything you need to begin.</p><div className={s.form}><ContactForm /></div></section>
+      <Contact />
     </main><Footer />
   </div>;
 }

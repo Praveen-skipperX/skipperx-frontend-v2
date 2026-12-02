@@ -23,6 +23,7 @@ export function TestimonialCard({ item, index }: TestimonialCardProps) {
     <motion.article
       className={styles.card}
       data-testimonial-card
+      data-track={item.track}
       style={
         {
           "--track": color,
