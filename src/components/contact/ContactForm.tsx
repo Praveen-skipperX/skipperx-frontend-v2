@@ -48,7 +48,7 @@ function ClockIcon() {
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ question = "" }: { question?: string }) {
   const [values, setValues] = useState<ContactFormValues>({
     firstName: "",
     interest: "",
@@ -66,7 +66,7 @@ export function ContactForm() {
     setSubmitting(true);
     setError("");
     try {
-      await submitEnquiry(values);
+      await submitEnquiry(values, question);
       setSubmitted(true);
     } catch {
       setError("We couldn’t confirm your submission. Your details are still here. Please try again, or email hello@skipperx.in if you’re unsure whether it went through.");

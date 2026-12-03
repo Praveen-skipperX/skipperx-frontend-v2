@@ -24,7 +24,7 @@ export const FOOTER_NAV = [
   { label: "Programs", hash: "programs" },
   { label: "Features", hash: "why" },
   { label: "About", hash: "community" },
-  { label: "Contact", hash: "contact" },
+  { label: "Contact", to: "/contact" },
 ] as const;
 
 export const FOOTER_LEGAL = [

@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Logo } from "../ui/Logo";
 import { Container } from "./Container";
 import { scrollToId } from "../../lib/scrollToId";
@@ -9,11 +9,13 @@ const NAV = [
   { label: "Career Paths", to: "/career-paths" },
   { label: "Why SkipperX", to: "/why-skipperx" },
   { label: "Community", hash: "community" },
-  { label: "Contact", hash: "contact" },
+  { label: "Contact", to: "/contact" },
 ] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   function onHash(id: string) {
     setOpen(false);
@@ -22,7 +24,16 @@ export function Header() {
 
   function onEnquire(event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) {
     event.preventDefault();
-    onHash("contact");
+    setOpen(false);
+    if (pathname === "/contact") {
+      scrollToId("enquiry");
+      return;
+    }
+    if (document.getElementById("contact")) {
+      scrollToId("contact");
+      return;
+    }
+    navigate("/contact#enquiry");
   }
 
   return (
@@ -41,7 +52,12 @@ export function Header() {
           <nav className={styles.desktopNav} aria-label="Primary">
           {NAV.map((item) =>
             "to" in item ? (
-              <Link key={item.label} className={styles.navLink} to={item.to}>
+              <Link
+                key={item.label}
+                className={`${styles.navLink}${pathname === item.to ? ` ${styles.navCurrent}` : ""}`}
+                to={item.to}
+                aria-current={pathname === item.to ? "page" : undefined}
+              >
                 {item.label}
               </Link>
             ) : (

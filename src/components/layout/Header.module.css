@@ -46,7 +46,8 @@
   transition: color var(--duration-fast) var(--ease-out);
 }
 
-.navLink:hover {
+.navLink:hover,
+.navCurrent {
   color: #fff;
 }
 

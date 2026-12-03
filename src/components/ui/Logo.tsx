@@ -11,12 +11,11 @@ type LogoProps = {
 
 export function Logo({ size = 28, className = "" }: LogoProps) {
   const gradientId = useId();
-  const scale = size / 24;
-  const width = 17.131 * scale;
-  const height = 22.431 * scale;
+  const height = size * 0.875;
+  const width = height * (17.1307 / 22.4313);
 
   return (
-    <div className={`${styles.root} ${className}`.trim()} style={{ lineHeight: 1 }}>
+    <div className={`${styles.root} ${className}`.trim()}>
       <span
         className={styles.wordmark}
         style={{ fontSize: `${size}px` }}
@@ -24,13 +23,13 @@ export function Logo({ size = 28, className = "" }: LogoProps) {
         SKIPPER
       </span>
       <svg
+        className={styles.mark}
         width={width}
         height={height}
         viewBox="0 0 17.1307 22.4313"
         fill="none"
         aria-hidden="true"
         focusable="false"
-        style={{ display: "block", marginTop: `${2 * scale}px` }}
       >
         <defs>
           <linearGradient

@@ -2,7 +2,7 @@ import type { ContactFormValues } from '../data/contact';
 
 const ENQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIn1J4p9yjt_XPLy_JpmuBvX-FvRdoZrhTYJYAxAGhnHMXQX8zuAfsKmtWV4x6joMJ/exec';
 
-export async function submitEnquiry(values: ContactFormValues) {
+export async function submitEnquiry(values: ContactFormValues, question?: string) {
   // A form-encoded POST avoids a cross-origin preflight with Apps Script.
   const response = await fetch(ENQUIRY_ENDPOINT, {
     method: 'POST',
@@ -12,6 +12,7 @@ export async function submitEnquiry(values: ContactFormValues) {
       email: values.email.trim(),
       phone: values.phone,
       interest: values.interest,
+      question: question?.trim() ?? "",
       source: window.location.pathname,
     }),
     signal: AbortSignal.timeout(30000),

@@ -35,10 +35,10 @@
   box-sizing: border-box;
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid rgb(255 255 255 / 0.09);
+  border: 1px solid var(--field-border, rgb(255 255 255 / 0.09));
   border-radius: 12px;
   color: #fff;
-  background: rgb(255 255 255 / 0.05);
+  background: var(--field-bg, rgb(255 255 255 / 0.05));
   font-family: var(--font-body);
   font-size: 14px;
   outline: none;
@@ -101,10 +101,10 @@
   align-items: center;
   gap: 8px;
   padding: 0 14px;
-  border: 1px solid rgb(255 255 255 / 0.09);
+  border: 1px solid var(--field-border, rgb(255 255 255 / 0.09));
   border-right: none;
   border-radius: 12px 0 0 12px;
-  background: rgb(255 255 255 / 0.05);
+  background: var(--field-bg, rgb(255 255 255 / 0.05));
   transition: border-color var(--duration-fast);
 }
 

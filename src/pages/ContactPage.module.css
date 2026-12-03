@@ -1,0 +1,383 @@
+.page {
+  --contact-stroke: #49494a;
+  background: #0a0a0b;
+}
+
+.hero,
+.enquiry,
+.channels {
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding-inline: 80px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.72fr);
+  gap: 48px;
+  align-items: start;
+  padding-top: 72px;
+  padding-bottom: 28px;
+}
+
+.badge {
+  margin-bottom: 28px;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.heroTitle {
+  max-width: 832px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 76px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.heroTitle span {
+  display: block;
+  margin-top: 6px;
+  color: #fe8324;
+}
+
+.heroLede {
+  max-width: 640px;
+  margin-top: 22px;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.promises {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 18px;
+}
+
+.promise {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--contact-stroke);
+  border-radius: 16px;
+  background: #121213;
+  text-align: left;
+}
+
+.promiseIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fe8324;
+  background: rgb(254 131 36 / 0.16);
+}
+
+.promise h2 {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.promise p {
+  margin-top: 6px;
+  color: rgb(255 255 255 / 0.45);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.enquiry {
+  padding-top: 56px;
+  padding-bottom: 12px;
+  text-align: center;
+  scroll-margin-top: calc(var(--header-bar-height) + 16px);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border: 1px solid rgb(254 131 36 / 0.35);
+  border-radius: 999px;
+  color: #fe8324;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #fe8324;
+}
+
+.enquiry h2 {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.enquiry h2 span {
+  color: #fe8324;
+}
+
+.lede {
+  max-width: 640px;
+  margin: 16px auto 0;
+  color: rgb(255 255 255 / 0.48);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.mobileIntro {
+  display: none;
+}
+
+.questions {
+  margin-top: 36px;
+}
+
+.questions > p {
+  margin-bottom: 14px;
+  color: rgb(255 255 255 / 0.38);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.chip,
+.chipOn {
+  padding: 8px 16px;
+  border: 1px solid var(--contact-stroke);
+  border-radius: 999px;
+  color: rgb(255 255 255 / 0.72);
+  background: #161618;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.chip:hover,
+.chipOn {
+  border-color: rgb(254 131 36 / 0.7);
+  color: #fff;
+}
+
+.card {
+  position: relative;
+  max-width: 920px;
+  margin: 28px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--contact-stroke);
+  border-radius: 16px;
+  background: #121213;
+  --field-border: #49494a;
+  --field-bg: #19191a;
+  text-align: left;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  z-index: 1;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(254 131 36 / 0.2) 8%,
+    #fe8324 30%,
+    #ff5a10 58%,
+    #ff4101 78%,
+    rgb(255 65 1 / 0.25) 92%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgb(255 65 1 / 0.45);
+}
+
+.channels {
+  padding-top: 64px;
+  padding-bottom: 88px;
+  text-align: center;
+}
+
+.channels h2 {
+  margin-bottom: 28px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.channelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--contact-stroke);
+  border-radius: 16px;
+  background: #121213;
+  text-align: left;
+  text-decoration: none;
+}
+
+.channel:hover {
+  border-color: rgb(255 255 255 / 0.18);
+}
+
+.channelLabel,
+.channelValue {
+  display: block;
+}
+
+.channelLabel {
+  color: rgb(255 255 255 / 0.42);
+  font-size: 12px;
+}
+
+.channelValue {
+  margin-top: 4px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.channel svg {
+  flex-shrink: 0;
+  color: rgb(255 255 255 / 0.45);
+}
+
+.hours {
+  margin-top: 18px;
+  color: rgb(255 255 255 / 0.32);
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .hero,
+  .enquiry,
+  .channels {
+    padding-inline: 32px;
+  }
+
+  .heroTitle {
+    font-size: 60px;
+  }
+
+  .enquiry h2 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero,
+  .enquiry,
+  .channels {
+    padding-inline: 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 36px;
+    padding-bottom: 8px;
+  }
+
+  .badge {
+    margin-bottom: 18px;
+  }
+
+  .heroTitle {
+    font-size: 40px;
+    line-height: 1.08;
+  }
+
+  .heroLede {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  .promises {
+    padding-top: 0;
+  }
+
+  .enquiry {
+    padding-top: 40px;
+  }
+
+  .desktopIntro,
+  .questions {
+    display: none;
+  }
+
+  .mobileIntro {
+    display: block;
+  }
+
+  .enquiry h2 {
+    font-size: 34px;
+  }
+
+  .lede {
+    font-size: 14px;
+  }
+
+  .card {
+    margin-top: 22px;
+    border-radius: 16px;
+    text-align: left;
+  }
+
+  .channels {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .channels h2 {
+    font-size: 22px;
+  }
+
+  .channelGrid {
+    grid-template-columns: 1fr;
+  }
+}
