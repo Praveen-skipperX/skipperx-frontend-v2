@@ -72,30 +72,6 @@
   line-height: 1.7;
 }
 
-.card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: var(--radius-lg);
-  background: rgb(255 255 255 / 0.03);
-  backdrop-filter: blur(20px);
-}
-
-.cardShine {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgb(254 131 36 / 0.6) 40%,
-    rgb(255 65 1 / 0.6) 60%,
-    transparent 100%
-  );
-}
-
 @media (max-width: 767px) {
   .header {
     margin-bottom: 32px;

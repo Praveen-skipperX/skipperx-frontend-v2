@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ContactForm } from "../components/contact/ContactForm";
+import { ContactFormCard } from "../components/contact/ContactFormCard";
 import { AnnouncementBanner } from "../components/layout/AnnouncementBanner";
 import { Footer } from "../components/layout/Footer";
 import { Header } from "../components/layout/Header";
@@ -140,9 +140,7 @@ export function ContactPage() {
             </div>
           </div>
 
-          <div className={styles.card}>
-            <ContactForm question={question} />
-          </div>
+          <ContactFormCard className={styles.form} question={question} />
         </section>
 
         <section className={styles.channels} aria-labelledby="contact-channels-title">

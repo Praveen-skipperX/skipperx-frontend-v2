@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ContactForm } from "../contact/ContactForm";
+import { ContactFormCard } from "../contact/ContactFormCard";
 import { Section } from "../layout/Section";
 import styles from "./Contact.module.css";
 
@@ -27,14 +27,12 @@ export function Contact() {
           </p>
         </motion.div>
         <motion.div
-          className={styles.card}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.1 }}
         >
-          <div className={styles.cardShine} aria-hidden="true" />
-          <ContactForm />
+          <ContactFormCard />
         </motion.div>
       </div>
     </Section>

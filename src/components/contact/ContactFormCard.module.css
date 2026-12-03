@@ -1,0 +1,27 @@
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 0.03);
+  text-align: left;
+  backdrop-filter: blur(20px);
+}
+
+.shine {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(254 131 36 / 0.6) 40%,
+    rgb(255 65 1 / 0.6) 60%,
+    transparent 100%
+  );
+}
