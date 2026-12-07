@@ -6,7 +6,7 @@ export function CareerQuote() {
   return (
     <section className={styles.section} data-node-id="1021:4603">
       <div className={styles.frame}>
-        <img className={styles.bg} src={CP_ASSETS.quoteBg} alt="" />
+        <img className={styles.bg} src={CP_ASSETS.quoteBg} alt="" loading="lazy" decoding="async" />
         <div className={styles.scrim} aria-hidden="true" />
         <div className={styles.content}>
           <img className={styles.mark} src={invertedComma} width={32} height={32} alt="" />

@@ -1,13 +1,13 @@
 import { TRACKS, type TrackKey } from "./programs";
 export const CP_ASSETS = {
-    hero: "/career-paths/cache/9e8e32d62cffcc0c7b694da8.png",
-    quoteBg: "/career-paths/cache/a05868e77af84a62fc0861b8.png",
+    hero: "/career-paths/cache/9e8e32d62cffcc0c7b694da8.webp",
+    quoteBg: "/career-paths/cache/a05868e77af84a62fc0861b8.webp",
     track: {
-        entrepreneurs: "/career-paths/cache/a55113764a71c718a083276b.png",
-        innovators: "/career-paths/cache/f8017d3e4900bd2727c4745b.png",
-        hustlers: "/career-paths/cache/0d5d6ff75cfd258c5fdcc382.png",
+        entrepreneurs: "/career-paths/cache/a55113764a71c718a083276b.webp",
+        innovators: "/career-paths/cache/f8017d3e4900bd2727c4745b.webp",
+        hustlers: "/career-paths/cache/0d5d6ff75cfd258c5fdcc382.webp",
     } as Record<TrackKey, string>,
-    programs: ["/career-paths/cache/a55113764a71c718a083276b.png", "/career-paths/cache/9fb8a64334e9eddf5c84f46b.png", "/career-paths/cache/bf8a2e82a3d5eb8402304fa8.png", "/career-paths/cache/678fdaee78664af135b664c2.png", "/career-paths/cache/8da030540404722aeb28103e.png"],
+    programs: ["/career-paths/cache/a55113764a71c718a083276b.webp", "/career-paths/cache/9fb8a64334e9eddf5c84f46b.webp", "/career-paths/cache/bf8a2e82a3d5eb8402304fa8.webp", "/career-paths/cache/678fdaee78664af135b664c2.webp", "/career-paths/cache/8da030540404722aeb28103e.webp"],
     icons: {
         career: "/career-paths/icon-career.svg",
         users: "/career-paths/icon-users.svg",

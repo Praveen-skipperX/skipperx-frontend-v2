@@ -66,7 +66,7 @@ export function CareerExplore() {
                         : "none",
                     "--img-opacity": selected ? 0.6 : 0.35,
                 } as CSSProperties} onClick={() => setActive(key)}>
-                  <img className={styles.trackBg} style={(CAREER_IMAGES.picker[key] as CareerImage).style} src={CAREER_IMAGES.picker[key].src} alt=""/>
+                  <img className={styles.trackBg} style={(CAREER_IMAGES.picker[key] as CareerImage).style} src={CAREER_IMAGES.picker[key].src} alt="" loading="lazy" decoding="async"/>
                   <div className={styles.trackScrim} aria-hidden="true"/>
                   <div className={styles.trackBody}>
                     <span className={styles.trackEmoji} aria-hidden="true">
@@ -96,7 +96,7 @@ export function CareerExplore() {
             "--track-dim": track.colorDim,
             "--track-border": track.colorBorder,
         } as CSSProperties}>
-                <img className={styles.trackHeroBg} style={(CAREER_IMAGES.hero[active] as CareerImage).style} src={CAREER_IMAGES.hero[active].src} alt=""/>
+                <img className={styles.trackHeroBg} style={(CAREER_IMAGES.hero[active] as CareerImage).style} src={CAREER_IMAGES.hero[active].src} alt="" loading="lazy" decoding="async"/>
                 <div className={styles.trackHeroScrim} aria-hidden="true"/>
                 <div className={styles.trackHeroCopy}>
                   <div className={styles.trackHeroTop}>
@@ -123,7 +123,7 @@ export function CareerExplore() {
               <div className={styles.programGrid}>
                 {track.programs.map((program, index) => (<article key={program.name} className={styles.programCard}>
                     <div className={styles.programMedia}>
-                      <img src={CAREER_IMAGES.programs[active][index].src} alt="" className={styles.programImage} style={(CAREER_IMAGES.programs[active][index] as CareerImage).style}/>
+                      <img src={CAREER_IMAGES.programs[active][index].src} alt="" className={styles.programImage} style={(CAREER_IMAGES.programs[active][index] as CareerImage).style} loading="lazy" decoding="async"/>
                       <div className={styles.programOverlay} aria-hidden="true"/>
                       {program.tag ? (<span className={styles.programTag} style={{
                     color: track.color,

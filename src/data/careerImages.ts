@@ -6,11 +6,11 @@ export const CAREER_IMAGES = {
   "picker": {
     "entrepreneurs": {
       "nodeId": "I1046:3542;1021:4937",
-      "src": "/career-paths/cache/a55113764a71c718a083276b.png"
+      "src": "/career-paths/cache/a55113764a71c718a083276b.webp"
     },
     "innovators": {
       "nodeId": "I1046:3542;1021:4920",
-      "src": "/career-paths/cache/f8017d3e4900bd2727c4745b.png",
+      "src": "/career-paths/cache/f8017d3e4900bd2727c4745b.webp",
       "style": {
         "position": "absolute",
         "width": "100%",
@@ -23,17 +23,17 @@ export const CAREER_IMAGES = {
     },
     "hustlers": {
       "nodeId": "I1046:3542;1021:4903",
-      "src": "/career-paths/cache/0d5d6ff75cfd258c5fdcc382.png"
+      "src": "/career-paths/cache/0d5d6ff75cfd258c5fdcc382.webp"
     }
   },
   "hero": {
     "entrepreneurs": {
       "nodeId": "1056:2874",
-      "src": "/career-paths/cache/a55113764a71c718a083276b.png"
+      "src": "/career-paths/cache/a55113764a71c718a083276b.webp"
     },
     "innovators": {
       "nodeId": "1435:3529",
-      "src": "/career-paths/cache/57119b673164c51bfd135437.png",
+      "src": "/career-paths/cache/57119b673164c51bfd135437.webp",
       "style": {
         "position": "absolute",
         "width": "108.6722964543634%",
@@ -46,7 +46,7 @@ export const CAREER_IMAGES = {
     },
     "hustlers": {
       "nodeId": "1439:4732",
-      "src": "/career-paths/cache/0f96bc884c636170c84e9556.png",
+      "src": "/career-paths/cache/0f96bc884c636170c84e9556.webp",
       "style": {
         "position": "absolute",
         "width": "101.70657149845975%",
@@ -62,15 +62,15 @@ export const CAREER_IMAGES = {
     "entrepreneurs": [
       {
         "nodeId": "1100:4060",
-        "src": "/career-paths/cache/a55113764a71c718a083276b.png"
+        "src": "/career-paths/cache/a55113764a71c718a083276b.webp"
       },
       {
         "nodeId": "1100:4146",
-        "src": "/career-paths/cache/9fb8a64334e9eddf5c84f46b.png"
+        "src": "/career-paths/cache/9fb8a64334e9eddf5c84f46b.webp"
       },
       {
         "nodeId": "1100:4208",
-        "src": "/career-paths/cache/bf8a2e82a3d5eb8402304fa8.png",
+        "src": "/career-paths/cache/bf8a2e82a3d5eb8402304fa8.webp",
         "style": {
           "position": "absolute",
           "width": "109.83060629353939%",
@@ -83,17 +83,17 @@ export const CAREER_IMAGES = {
       },
       {
         "nodeId": "1100:4239",
-        "src": "/career-paths/cache/678fdaee78664af135b664c2.png"
+        "src": "/career-paths/cache/678fdaee78664af135b664c2.webp"
       },
       {
         "nodeId": "1100:5038",
-        "src": "/career-paths/cache/8da030540404722aeb28103e.png"
+        "src": "/career-paths/cache/8da030540404722aeb28103e.webp"
       }
     ],
     "innovators": [
       {
         "nodeId": "1437:3651",
-        "src": "/career-paths/cache/43e9524603d11ed1352aa30f.png",
+        "src": "/career-paths/cache/43e9524603d11ed1352aa30f.webp",
         "style": {
           "position": "absolute",
           "width": "121.06355310928434%",
@@ -106,7 +106,7 @@ export const CAREER_IMAGES = {
       },
       {
         "nodeId": "1437:3561",
-        "src": "/career-paths/cache/75d6551735a9f73cb59bdfc4.png",
+        "src": "/career-paths/cache/75d6551735a9f73cb59bdfc4.webp",
         "style": {
           "position": "absolute",
           "width": "100%",
@@ -119,11 +119,11 @@ export const CAREER_IMAGES = {
       },
       {
         "nodeId": "1437:3680",
-        "src": "/career-paths/cache/bede915733494e59378ea280.png"
+        "src": "/career-paths/cache/bede915733494e59378ea280.webp"
       },
       {
         "nodeId": "1437:3768",
-        "src": "/career-paths/cache/afea090947db43bffc2ce2f6.png",
+        "src": "/career-paths/cache/afea090947db43bffc2ce2f6.webp",
         "style": {
           "position": "absolute",
           "width": "105.39682332272196%",
@@ -138,11 +138,11 @@ export const CAREER_IMAGES = {
     "hustlers": [
       {
         "nodeId": "1439:4762",
-        "src": "/career-paths/cache/c91dad08d1cbbe0cefc5b795.png"
+        "src": "/career-paths/cache/c91dad08d1cbbe0cefc5b795.webp"
       },
       {
         "nodeId": "1439:4763",
-        "src": "/career-paths/cache/def87d1719242b4de0c735d5.png"
+        "src": "/career-paths/cache/def87d1719242b4de0c735d5.webp"
       }
     ]
   }

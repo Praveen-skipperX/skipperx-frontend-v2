@@ -3,7 +3,7 @@ import { AmbientGlow } from "../ui/AmbientGlow";
 import { Badge } from "../ui/Badge";
 import { GradientText } from "../ui/GradientText";
 import { scrollToId } from "../../lib/scrollToId";
-import heroBg from "../../assets/hero-bg.jpeg";
+import heroBg from "../../assets/hero-bg.webp";
 import styles from "./Hero.module.css";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -20,11 +20,14 @@ export function Hero() {
     <section className={styles.hero} aria-labelledby="hero-heading">
       {/* Static media — Figma Hero has no scroll parallax */}
       <div className={styles.media}>
+        <link rel="preload" as="image" href={heroBg} fetchPriority="high" />
         <img
           className={styles.bg}
           src={heroBg}
           alt=""
           aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className={styles.dim} aria-hidden="true" />
         <div className={styles.overlay} aria-hidden="true" />

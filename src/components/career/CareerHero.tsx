@@ -38,7 +38,8 @@ export function CareerHero({ onQuiz }: CareerHeroProps) {
         </div>
 
         <motion.div className={styles.media} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.55, delay: 0.1 }} style={{ "--glow": "rgba(254,131,36,0.12)" } as CSSProperties}>
-          <img className={styles.heroImage} src={CP_ASSETS.hero} alt="SkipperX career paths"/>
+          <link rel="preload" as="image" href={CP_ASSETS.hero} fetchPriority="high" />
+          <img className={styles.heroImage} src={CP_ASSETS.hero} alt="SkipperX career paths" fetchPriority="high" decoding="async"/>
           <div className={styles.mediaFade} aria-hidden="true"/>
         </motion.div>
       </div>

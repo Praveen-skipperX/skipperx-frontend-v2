@@ -61,10 +61,12 @@ export function Community() {
             <div className={styles.members}>
               <img
                 className={styles.avatarStack}
-                src="/community/avatar-stack.jpg"
+                src="/community/avatar-stack.webp"
                 alt=""
                 width={184}
                 height={44}
+                loading="lazy"
+                decoding="async"
               />
               <span className={styles.membersLabel}>active members</span>
             </div>
@@ -81,8 +83,10 @@ export function Community() {
           >
             <img
               className={styles.photo}
-              src="/community/community-photo.jpg"
+              src="/community/community-photo.webp"
               alt="SkipperX community members together"
+              loading="lazy"
+              decoding="async"
             />
             <div className={styles.photoFade} aria-hidden="true" />
             <figcaption className={styles.caption}>

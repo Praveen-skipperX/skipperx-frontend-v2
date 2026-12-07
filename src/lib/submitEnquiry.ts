@@ -1,9 +1,11 @@
 import type { ContactFormValues } from '../data/contact';
 
-const ENQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIn1J4p9yjt_XPLy_JpmuBvX-FvRdoZrhTYJYAxAGhnHMXQX8zuAfsKmtWV4x6joMJ/exec';
+const ENQUIRY_ENDPOINT = import.meta.env.DEV
+  ? 'https://script.google.com/macros/s/AKfycbxIn1J4p9yjt_XPLy_JpmuBvX-FvRdoZrhTYJYAxAGhnHMXQX8zuAfsKmtWV4x6joMJ/exec'
+  : '/api/enquiry';
 
 export async function submitEnquiry(values: ContactFormValues, question?: string) {
-  // A form-encoded POST avoids a cross-origin preflight with Apps Script.
+  // Local dev posts straight to Apps Script. Production posts to our own API.
   const response = await fetch(ENQUIRY_ENDPOINT, {
     method: 'POST',
     body: new URLSearchParams({
