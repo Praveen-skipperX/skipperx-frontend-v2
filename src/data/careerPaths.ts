@@ -110,10 +110,10 @@ export const CP_PROCESS: ProcessStep[] = [
         icon: CP_ASSETS.icons.trophy,
         iconSmall: CP_ASSETS.icons.trophy,
         side: "left",
-        accent: "#FE8324",
-        border: "rgba(254,131,36,0.25)",
-        fill: "rgba(254,131,36,0.08)",
-        numColor: "rgba(254,131,36,0.35)",
+        accent: "#22D3EE",
+        border: "rgba(34,211,238,0.22)",
+        fill: "rgba(34,211,238,0.09)",
+        numColor: "rgba(34,211,238,0.35)",
     },
 ];
 export const CP_QUOTE = {

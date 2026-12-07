@@ -124,7 +124,7 @@
   place-items: center;
   background: var(--fill, rgba(254, 131, 36, 0.08));
   border: 2px solid var(--accent, #fe8324);
-  box-shadow: 0 0 8px 0 color-mix(in srgb, var(--accent, #fe8324) 25%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent, #fe8324) 19%, transparent);
   z-index: 1;
 }
 
@@ -133,11 +133,15 @@
   width: 1px;
   min-height: 80px;
   margin-top: -2px;
+  transform-origin: top center;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--accent, #fe8324) 35%, transparent),
-    rgb(255 107 107 / 0.25)
+    color-mix(in srgb, var(--accent, #fe8324) 70%, transparent),
+    color-mix(in srgb, var(--next, #ff6b6b) 70%, transparent)
   );
+  box-shadow:
+    0 0 6px color-mix(in srgb, var(--accent, #fe8324) 80%, transparent),
+    0 0 14px color-mix(in srgb, var(--next, #ff6b6b) 55%, transparent);
 }
 
 .row .spine {
@@ -147,27 +151,32 @@
 
 .row:nth-child(1) .spine {
   --accent: #fe8324;
+  --next: #ff6b6b;
   --fill: rgba(254, 131, 36, 0.08);
 }
 
 .row:nth-child(2) .spine {
   --accent: #ff6b6b;
+  --next: #00d4ff;
   --fill: rgba(255, 107, 107, 0.12);
 }
 
 .row:nth-child(3) .spine {
   --accent: #00d4ff;
+  --next: #a855f7;
   --fill: rgba(0, 212, 255, 0.09);
 }
 
 .row:nth-child(4) .spine {
   --accent: #a855f7;
+  --next: #22d3ee;
   --fill: rgba(168, 85, 247, 0.14);
 }
 
 .row:nth-child(5) .spine {
-  --accent: #fe8324;
-  --fill: rgba(254, 131, 36, 0.08);
+  --accent: #22d3ee;
+  --next: #22d3ee;
+  --fill: rgba(34, 211, 238, 0.09);
 }
 
 .spacer {
@@ -199,15 +208,6 @@
 }
 
 .cardBody { gap:2px; }
-.card {
-  transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
-}
-
-.card:is(:hover, :active, :focus-within) {
-  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
-  background: linear-gradient(120deg, var(--fill), transparent), var(--color-surface-1);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 14%, transparent);
-}
 @media(min-width:901px) { .section { height:1059px; } .row { height:153px; min-height:153px; } .card { height:153px; } }
 
 .spine { padding-top:24px; }
