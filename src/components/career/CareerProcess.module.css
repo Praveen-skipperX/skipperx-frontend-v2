@@ -113,7 +113,7 @@
 }
 
 .spine {
-  display:flex; flex-direction:column; align-items:center; justify-content:flex-start; position:relative; padding-top:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start; position:relative; padding-top:0; overflow:visible;
 }
 
 .spineDot {
@@ -287,5 +287,5 @@
 
 /* Mobile layout from the 412px Figma frame. */
 @media (max-width: 640px) {
-  .divider { display:none; } .header { gap:12px; } .title { max-width:240px; } .timeline { margin-top:0; } .row, .rowRight { grid-template-columns:40px minmax(0,1fr); gap:16px; padding-bottom:16px; } .row:last-child { padding-bottom:0; } .card { padding:16px; } .cardBody { gap:8px; } .cardTitle { font-weight:500; } .num { font-size:18px; } .spine { padding-top:0; margin-bottom:-16px; } .spineDot { width:40px; height:40px; } .spineLine { min-height:0; }
+  .divider { display:none; } .header { gap:12px; } .title { max-width:240px; } .timeline { margin-top:0; } .row, .rowRight { grid-template-columns:40px minmax(0,1fr); gap:16px; padding-bottom:16px; } .row:last-child { padding-bottom:0; } .card { padding:16px; } .cardBody { gap:8px; } .cardTitle { font-weight:500; } .num { font-size:18px; } .spine { padding-top:0; margin-bottom:-16px; } .spineDot { width:40px; height:40px; } .spineLine { min-height:48px; }
 }

@@ -174,11 +174,19 @@ export const TRACKS: Record<TrackKey, Track> = {
     badgeBg: "rgba(168,85,247,0.14)",
     icon: "💎",
     stats: [
-      { value: "2", label: "Programs" },
+      { value: "3", label: "Programs" },
       { value: "₹10L+", label: "Avg. Package" },
       { value: "1,050+", label: "Alumni" },
     ],
     programs: [
+      {
+        name: "UI/UX Design",
+        description:
+          "Design products people actually use — research, wireframes, and polished screens that ship.",
+        duration: "10 Weeks",
+        level: "Beginner–Advanced",
+        icon: "🎨",
+      },
       {
         name: "Stock Market",
         description:

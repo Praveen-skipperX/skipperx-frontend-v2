@@ -1,11 +1,9 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { HomePage } from "./pages/HomePage";
+import { CareerPathsPage } from "./pages/CareerPathsPage";
 import { RouteScroll } from "./components/layout/RouteScroll";
 
-const CareerPathsPage = lazy(() =>
-  import("./pages/CareerPathsPage").then((module) => ({ default: module.CareerPathsPage })),
-);
 const WhySkipperXPage = lazy(() =>
   import("./pages/WhySkipperXPage").then((module) => ({ default: module.WhySkipperXPage })),
 );

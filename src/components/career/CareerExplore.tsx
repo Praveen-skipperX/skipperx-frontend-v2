@@ -15,7 +15,7 @@ export function CareerExplore() {
     const stats = active === "innovators"
       ? [{ value: "4", label: "Programs" }, { value: "₹18L+", label: "Avg. Package" }, { value: "94%", label: "Placed" }]
       : active === "hustlers"
-        ? [{ value: "2", label: "Programs" }, { value: "₹50K+", label: "Monthly Earnings" }, { value: "800+", label: "Active Hustlers" }]
+        ? [{ value: "3", label: "Programs" }, { value: "₹50K+", label: "Monthly Earnings" }, { value: "800+", label: "Active Hustlers" }]
         : track.stats;
     return (<>
       <section className={styles.pickerSection} data-node-id="1056:2798">

@@ -137,6 +137,10 @@ export const CAREER_IMAGES = {
     ],
     "hustlers": [
       {
+        "nodeId": "3154:4064",
+        "src": "/career-paths/uiux-design.webp"
+      },
+      {
         "nodeId": "1439:4762",
         "src": "/career-paths/cache/c91dad08d1cbbe0cefc5b795.webp"
       },
