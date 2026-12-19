@@ -10,6 +10,7 @@ export const CONTACT_INTERESTS = [
   "AI / Prompt Engineering",
   "Stock Market",
   "YouTube Academy",
+  "UI/UX & Creative Design Pro",
 ] as const;
 
 export type ContactInterest = (typeof CONTACT_INTERESTS)[number];

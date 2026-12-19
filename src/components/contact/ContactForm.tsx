@@ -48,10 +48,22 @@ function ClockIcon() {
   );
 }
 
-export function ContactForm({ question = "" }: { question?: string }) {
+type ContactFormProps = {
+  question?: string;
+  defaultInterest?: string;
+  submitLabel?: string;
+  onSuccess?: () => void;
+};
+
+export function ContactForm({
+  question = "",
+  defaultInterest = "",
+  submitLabel = "Submit",
+  onSuccess,
+}: ContactFormProps) {
   const [values, setValues] = useState<ContactFormValues>({
     firstName: "",
-    interest: "",
+    interest: defaultInterest,
     phone: "",
     email: "",
   });
@@ -68,6 +80,7 @@ export function ContactForm({ question = "" }: { question?: string }) {
     try {
       await submitEnquiry(values, question);
       setSubmitted(true);
+      onSuccess?.();
     } catch {
       setError("We couldn’t confirm your submission. Your details are still here. Please try again, or email hello@skipperx.in if you’re unsure whether it went through.");
     } finally {
@@ -163,7 +176,7 @@ export function ContactForm({ question = "" }: { question?: string }) {
         />
       </div>
       <div className={styles.actions}>
-        <ContactButton disabled={submitting}>{submitting ? "Submitting…" : "Submit"}</ContactButton>
+        <ContactButton disabled={submitting}>{submitting ? "Submitting…" : submitLabel}</ContactButton>
         {error && <p className={styles.error} role="alert">{error}</p>}
         <div className={styles.note}>
           <ClockIcon />

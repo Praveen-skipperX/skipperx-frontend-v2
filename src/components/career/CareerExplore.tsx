@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { CP_ASSETS, CP_TRACK_DETAIL, trackProgramCount, } from "../../data/careerPaths";
 import { TRACK_ORDER, TRACKS, type TrackKey } from "../../data/programs";
 import { CAREER_IMAGES, type CareerImage } from "../../data/careerImages";
@@ -150,9 +151,15 @@ export function CareerExplore() {
                           </span>
                         </div>
                       </div>
-                      <button type="button" className={styles.programBtn} aria-label={`Explore ${program.name}`} style={{ borderColor: track.colorBorder, color: track.color }}>
-                        <span aria-hidden="true" className={styles.programArrow} style={{ maskImage: `url(${CP_ASSETS.icons.arrow})` }}/>
-                      </button>
+                      {program.href ? (
+                        <Link to={program.href} className={styles.programBtn} aria-label={`Explore ${program.name}`} style={{ borderColor: track.colorBorder, color: track.color }}>
+                          <span aria-hidden="true" className={styles.programArrow} style={{ maskImage: `url(${CP_ASSETS.icons.arrow})` }}/>
+                        </Link>
+                      ) : (
+                        <button type="button" className={styles.programBtn} aria-label={`Explore ${program.name}`} style={{ borderColor: track.colorBorder, color: track.color }}>
+                          <span aria-hidden="true" className={styles.programArrow} style={{ maskImage: `url(${CP_ASSETS.icons.arrow})` }}/>
+                        </button>
+                      )}
                     </div>
                   </article>))}
               </div>

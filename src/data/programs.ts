@@ -7,6 +7,7 @@ export type ProgramItem = {
   level: string;
   icon: string;
   tag?: string;
+  href?: string;
 };
 
 export type TrackStat = {
@@ -183,9 +184,10 @@ export const TRACKS: Record<TrackKey, Track> = {
         name: "UI/UX Design",
         description:
           "Design products people actually use — research, wireframes, and polished screens that ship.",
-        duration: "10 Weeks",
+        duration: "12 Weeks",
         level: "Beginner–Advanced",
         icon: "🎨",
+        href: "/career-paths/uiux-design",
       },
       {
         name: "Stock Market",

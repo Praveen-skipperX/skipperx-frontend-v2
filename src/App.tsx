@@ -10,6 +10,9 @@ const WhySkipperXPage = lazy(() =>
 const ContactPage = lazy(() =>
   import("./pages/ContactPage").then((module) => ({ default: module.ContactPage })),
 );
+const UiuxProgramPage = lazy(() =>
+  import("./pages/UiuxProgramPage").then((module) => ({ default: module.UiuxProgramPage })),
+);
 
 export default function App() {
   return (
@@ -21,6 +24,7 @@ export default function App() {
           <Route path="/career-paths" element={<CareerPathsPage />} />
           <Route path="/why-skipperx" element={<WhySkipperXPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/career-paths/uiux-design" element={<UiuxProgramPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
