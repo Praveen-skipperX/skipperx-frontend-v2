@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import "../components/career/fonts.css";
 import { AnnouncementBanner } from "../components/layout/AnnouncementBanner";
 import { Footer } from "../components/layout/Footer";
@@ -18,7 +18,6 @@ import {
   FigmaReasonArt,
   FigmaRocket,
   FigmaWeekIcon,
-  TeachCardArt,
 } from "../components/uiux/FigmaMarks";
 import {
   UIUX_AFTER,
@@ -30,12 +29,13 @@ import {
   UIUX_OTHERS,
   UIUX_REASONS,
   UIUX_ROLES,
-  UIUX_TEACH,
   UIUX_TOOLS,
   UIUX_WEEK_STATS,
   UIUX_WEEKS,
   UIUX_WHY_STATS,
 } from "../data/uiuxProgram";
+import { TeachCarousel } from "../components/uiux/TeachCarousel";
+import { BrochureDialog } from "../components/uiux/BrochureDialog";
 import styles from "./UiuxProgramPage.module.css";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -45,109 +45,6 @@ const fadeUp = {
   viewport: { once: true, amount: 0.2 },
   transition: { duration: 0.5, ease },
 };
-
-// Positions relative to the centre of the 700 × 440 Figma frame.
-const teachSlots = [
-  { x: 0, y: 17, scale: 1, z: 5 },
-  { x: 228, y: -18, scale: 0.83, z: 3 },
-  { x: 142, y: -76, scale: 0.55, z: 1 },
-  { x: -142, y: -76, scale: 0.55, z: 1 },
-  { x: -228, y: -18, scale: 0.83, z: 3 },
-];
-const teachAngles = [-4, 2.5, -1.5, 3.5, 1.5];
-
-function TeachCarousel() {
-  const reduce = useReducedMotion();
-  const frame = useRef<HTMLDivElement>(null);
-  const visible = useInView(frame, { amount: 0.5 });
-  const [active, setActive] = useState(0);
-  const [manual, setManual] = useState(false);
-  const [moving, setMoving] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const drag = useRef<{ x: number; card?: string } | null>(null);
-  const count = UIUX_TEACH.length;
-  const front = UIUX_TEACH[active];
-
-  useEffect(() => {
-    if (reduce || !visible || hovered || focused || moving) return;
-    const id = window.setTimeout(() => {
-      setManual(false);
-      setMoving(true);
-      setActive((active + 1) % count);
-    }, 1700);
-    return () => window.clearTimeout(id);
-  }, [active, count, visible, reduce, hovered, focused, moving]);
-
-  useEffect(() => {
-    if (!moving) return;
-    const id = window.setTimeout(() => setMoving(false), manual ? 300 : 1200);
-    return () => window.clearTimeout(id);
-  }, [moving, active, manual]);
-
-  function select(index: number) {
-    setManual(true);
-    setMoving(true);
-    setActive((index + count) % count);
-  }
-
-  return (
-    <div
-      ref={frame}
-      className={styles.carousel}
-      role="group"
-      aria-roledescription="carousel"
-      aria-label={`This program teaches ${front.title}. ${front.line}`}
-      tabIndex={0}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-      onKeyDown={(event) => {
-        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-        event.preventDefault();
-        select(active + (event.key === "ArrowRight" ? 1 : -1));
-      }}
-      onPointerDown={(event) => {
-        if (!event.isPrimary || event.button !== 0) return;
-        const card = (event.target as Element).closest("article")?.dataset.card;
-        drag.current = { x: event.clientX, card };
-        event.currentTarget.setPointerCapture(event.pointerId);
-      }}
-      onLostPointerCapture={() => { drag.current = null; }}
-      onPointerUp={(event) => {
-        if (!event.isPrimary || !drag.current) return;
-        const { x, card } = drag.current;
-        drag.current = null;
-        const dx = event.clientX - x;
-        if (Math.abs(dx) >= 32) select(active - Math.sign(dx));
-        else if (Math.abs(dx) < 8 && card) select(Number(card));
-      }}
-    >
-      <div className={styles.deck} data-manual={manual}>
-        {UIUX_TEACH.map((item, index) => {
-          const slot = teachSlots[(index - active + count) % count];
-          return (
-            <article
-              key={item.title}
-              data-card={index}
-              aria-current={active === index}
-              className={styles.teachCard}
-              style={{
-                transform: `translate(calc(${slot.x}em * var(--spread)), ${slot.y}em) rotate(${teachAngles[index]}deg) scale(${slot.scale})`,
-                zIndex: slot.z,
-              }}
-            >
-              <TeachCardArt kind={item.art} />
-              <h3 className={styles.teachTitle}>{item.title}</h3>
-              <p className={styles.teachLine}>{item.line}</p>
-            </article>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 function WeekCard({ week, title, topics }: { week: string; title: string; topics: readonly string[] }) {
   return (
@@ -179,6 +76,11 @@ function WeekCard({ week, title, topics }: { week: string; title: string; topics
 export function UiuxProgramPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [unlocked, setUnlocked] = useState(false);
+  const [showBrochure, setShowBrochure] = useState(false);
+
+  function openBrochure() {
+    setShowBrochure(true);
+  }
 
   function goApply(event?: { preventDefault: () => void }) {
     event?.preventDefault();
@@ -213,11 +115,16 @@ export function UiuxProgramPage() {
                     Apply Now
                     <FigmaArrowIcon className={styles.ctaIcon} />
                   </Button>
-                  <Button variant="secondary" size="lg" href="#contact" onClick={goApply}>
+                  <Button variant="secondary" size="lg" aria-haspopup="dialog" onClick={openBrochure}>
                     Download brochure
                     <FigmaDownloadIcon className={styles.ctaIcon} />
                   </Button>
                 </div>
+                {unlocked && (
+                  <p className={styles.confirmation} role="status">
+                    Thanks! Your enquiry is in. <a href="#curriculum">View all 12 weeks</a>
+                  </p>
+                )}
               </motion.div>
 
               <motion.div className={styles.glance} {...fadeUp} transition={{ duration: 0.55, delay: 0.08, ease }}>
@@ -355,7 +262,7 @@ export function UiuxProgramPage() {
               {unlocked ? (
                 <motion.div
                   className={styles.weekGrid}
-                  style={{ marginTop: 16 }}
+                  style={{ marginTop: 24, overflow: "hidden" }}
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
@@ -367,14 +274,14 @@ export function UiuxProgramPage() {
                 </motion.div>
               ) : (
                 <div className={styles.lockedWrap}>
-                  <div className={styles.lockedFade}>
+                  <div className={styles.lockedFade} aria-hidden="true">
                     <div className={styles.weekGrid}>
                       {UIUX_WEEKS.slice(3, 6).map((week) => (
                         <WeekCard key={week.week} {...week} />
                       ))}
                     </div>
                   </div>
-                  <button type="button" className={styles.scrollMore} aria-label="Show remaining weeks" onClick={() => setUnlocked(true)}>
+                  <button type="button" className={styles.scrollMore} aria-label="Show remaining weeks" aria-haspopup="dialog" onClick={openBrochure}>
                     <FigmaChevronDown />
                   </button>
                 </div>
@@ -383,9 +290,9 @@ export function UiuxProgramPage() {
             <div className={`${styles.card} ${styles.brochureCta}`}>
               <div>
                 <h3>Get the full 12-week plan</h3>
-                <p>The brochure has every week, module and project in detail.</p>
+                <p role="status">{unlocked ? "Thanks! Your enquiry is in and all 12 weeks are unlocked." : "The brochure has every week, module and project in detail."}</p>
               </div>
-              <Button variant="secondary" size="lg" href="#contact" onClick={goApply}>
+              <Button variant="secondary" size="lg" aria-haspopup="dialog" onClick={openBrochure}>
                 Download brochure
                 <FigmaDownloadIcon className={styles.ctaIcon} />
               </Button>
@@ -503,7 +410,7 @@ export function UiuxProgramPage() {
             <motion.div className={styles.applyIntro} {...fadeUp}>
               <h2 className={styles.sectionTitle}>Start your UI/UX journey</h2>
               <p className={styles.sectionLede}>
-                Fill in your details and our team will get in touch with the next steps. Your brochure downloads when you submit the form.
+                Fill in your details and our team will get in touch with the next steps.
               </p>
             </motion.div>
             <ContactFormCard
@@ -516,6 +423,15 @@ export function UiuxProgramPage() {
           </div>
         </section>
       </main>
+      {showBrochure && (
+        <BrochureDialog
+          onDismiss={() => setShowBrochure(false)}
+          onSuccess={() => {
+            setUnlocked(true);
+            setShowBrochure(false);
+          }}
+        />
+      )}
       <Footer />
     </div>
   );

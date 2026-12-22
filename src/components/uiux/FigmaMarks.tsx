@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 const PURPLE = "#c084fc";
-const PINK = "#f0abfc";
-const LINE = "rgb(255 255 255 / 0.72)";
+const PINK = "#f86cb5";
+const LINE = "rgb(255 255 255 / 0.6)";
 
 function Glyph({ children, size = 22 }: { children: ReactNode; size?: number }) {
   return (
@@ -90,7 +90,7 @@ export function FigmaArrowIcon({ className }: { className?: string }) {
 export function FigmaDownloadIcon({ className }: { className?: string }) {
   return (
     <svg className={className} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M8 2.4v8.2M5 8.2 8 11.2 11 8.2M3.2 13.6h9.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M8 2v8M4.5 7 8 10.5 11.5 7M2 11v3h12v-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -113,8 +113,7 @@ export function FigmaWeekIcon({ name }: { name: "layers" | "flag" }) {
   }
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="2.4" y="7.2" width="8.8" height="6" rx="1.2" stroke="#fe8324" strokeWidth="1.35" />
-      <path d="M5 7.2V6.2A1.2 1.2 0 0 1 6.2 5h6.4A1.2 1.2 0 0 1 13.8 6.2v4.4a1.2 1.2 0 0 1-1.2 1.2H11" stroke="#fe8324" strokeWidth="1.35" />
+      <path d="M1.5 5.5 8 2l6.5 3.5L8 9Zm0 3.5L8 12.5 14.5 9" stroke="#fe8324" strokeWidth="1.7" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -143,175 +142,63 @@ export function FigmaAfterIcon({ kind }: { kind: keyof typeof AFTER_ICONS }) {
 }
 
 function Sparkle({ x, y, size }: { x: number; y: number; size: number }) {
-  const c = size / 2;
   return (
     <path
-      d={`M${x + c} ${y}l${size * 0.09} ${size * 0.32}L${x + size} ${y + c}l-${size * 0.32} ${size * 0.09}L${x + c} ${y + size}l-${size * 0.09}-${size * 0.32}L${x} ${y + c}l${size * 0.32}-${size * 0.09}Z`}
-      stroke={PINK}
-      strokeWidth="1.4"
-      strokeLinejoin="round"
+      transform={`translate(${x} ${y}) scale(${size / 20})`}
+      d="M10 0 13 7 20 10 13 13 10 20 7 13 0 10 7 7Z"
+      fill={PINK}
+      stroke="none"
     />
   );
 }
 
 export function FigmaReasonArt({ kind }: { kind: "mentor" | "projects" | "skills" | "portfolio" }) {
-  const line = { fill: "none" as const, stroke: LINE, strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-
-  if (kind === "mentor") {
-    return (
-      <svg width={320} height={140} viewBox="0 0 320 140" fill="none" aria-hidden="true">
-        <rect x="128" y="20" width="72" height="34" rx="10" {...line} />
-        <path d="M146 54 136 66 160 54" {...line} />
-        <circle cx="148" cy="37" r="2.2" fill={LINE} />
-        <circle cx="164" cy="37" r="2.2" fill={LINE} />
-        <circle cx="180" cy="37" r="2.2" fill={LINE} />
-        <circle cx="105" cy="78" r="15" {...line} />
-        <path d="M80 124c3-16 11-27 25-27s22 11 25 27" {...line} />
-        <circle cx="163" cy="100" r="1.6" fill={LINE} />
-        <circle cx="173" cy="100" r="1.6" fill={LINE} />
-        <circle cx="183" cy="100" r="1.6" fill={LINE} />
-        <circle cx="222" cy="86" r="11" {...line} />
-        <path d="M204 124c2-12 8-21 18-21s16 9 18 21" {...line} />
-        <Sparkle x={251} y={34} size={22} />
-      </svg>
-    );
-  }
-
-  if (kind === "projects") {
-    return (
-      <svg width={320} height={140} viewBox="0 0 320 140" fill="none" aria-hidden="true">
-        <g transform="rotate(7 160 72)">
-          <rect x="84" y="22" width="152" height="100" rx="10" {...line} />
-          <path d="M84 44h152" {...line} />
-          <rect x="98" y="58" width="62" height="48" rx="4" {...line} />
-          <path d="M106 94 120 78l10 8 16-20 14 14v14H106Z" {...line} />
-          <path d="M174 64h40M174 76h32M174 88h24" {...line} />
-        </g>
-        <path d="M232 96 236 124l8-10 10 16 4-3-10-16 12-2Z" fill={PINK} />
-      </svg>
-    );
-  }
-
-  if (kind === "skills") {
-    return (
-      <svg width={320} height={140} viewBox="0 0 320 140" fill="none" aria-hidden="true">
-        <circle cx="62" cy="40" r="4" {...line} />
-        <rect x="70" y="92" width="34" height="32" rx="5" {...line} />
-        <rect x="118" y="68" width="34" height="56" rx="5" {...line} />
-        <rect x="166" y="44" width="34" height="80" rx="5" {...line} />
-        <path d="M214 86c10-16 22-30 38-36" {...line} />
-        <path d="M241 40l11 10 8-18" {...line} />
-        <Sparkle x={248} y={22} size={28} />
-      </svg>
-    );
-  }
-
   return (
-    <svg width={320} height={140} viewBox="0 0 320 140" fill="none" aria-hidden="true">
-      <rect x="96" y="36" width="112" height="84" rx="8" {...line} transform="rotate(-9 152 78)" />
-      <rect x="108" y="28" width="116" height="88" rx="8" {...line} transform="rotate(6 166 72)" />
-      <rect x="100" y="28" width="120" height="88" rx="8" {...line} />
-      <circle cx="130" cy="60" r="9" {...line} />
-      <path d="M118 98h76L168 78 148 92 132 84Z" {...line} />
-      <rect x="178" y="52" width="28" height="12" rx="3" {...line} />
-      <circle cx="240" cy="38" r="15" stroke={PINK} strokeWidth="1.6" />
-      <path d="M233 38.5 238 43.5 249 32" stroke={PINK} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export type TeachArtKind = "thinking" | "research" | "systems" | "craft" | "delivery";
-
-const orange = "#fe8324";
-
-function TeachIcon({ kind }: { kind: TeachArtKind }) {
-  switch (kind) {
-    case "thinking":
-      return (
+    <svg viewBox="0 0 320 140" fill="none" stroke={LINE} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {kind === "mentor" && (
         <>
-          <circle cx="120" cy="82" r="27.25" />
-          <path d="M104 105l5 21m32-21-5 20m-29 1h26m-21 7h16" strokeOpacity=".8" />
-          <path d="M112 93V82c0-15 16-15 16 0v11" stroke={orange} strokeWidth="2" />
-          <circle cx="120" cy="84" r="2.5" fill={orange} stroke="none" style={{ filter: "drop-shadow(0 3px 4px #ff8000)" }} />
+          <rect x="128" y="20" width="72" height="34" rx="12" />
+          <path d="M146 54 138 66 160 54M144 33h40m-40 10h26" />
+          <circle cx="105" cy="78" r="15" />
+          <path d="M78 124a27 27 0 0 1 54 0" />
+          <path d="M150 100h26" strokeDasharray="2 6" />
+          <circle cx="222" cy="86" r="11" />
+          <path d="M202 124a20 20 0 0 1 40 0" />
+          <Sparkle x={251} y={34} size={22} />
         </>
-      );
-    case "research":
-      return (
+      )}
+      {kind === "projects" && (
         <>
-          <circle cx="112" cy="80" r="27.25" />
-          <path d="M132 100l22 22" strokeWidth="4" />
-          <circle cx="112" cy="80" r="11" stroke={orange} />
-          <circle cx="112" cy="80" r="2" fill={orange} stroke="none" />
-          <path d="M92 82q7-12 18-6" strokeWidth="1" strokeOpacity=".7" />
+          <rect x="84" y="22" width="152" height="100" rx="10" />
+          <path d="M84 44h152" />
+          <circle cx="99" cy="33" r="2.5" fill={PINK} stroke="none" />
+          <circle cx="109" cy="33" r="2.5" fill={PINK} stroke="none" />
+          <rect x="98" y="58" width="62" height="48" rx="6" />
+          <path d="M98 96 118 78 132 90 144 80 160 96M174 62h46m-46 14h46m-46 14h28" />
+          <path d="M226 98 256 110 243 114 239 127Z" fill={PINK} stroke="none" />
         </>
-      );
-    case "systems":
-      return (
+      )}
+      {kind === "skills" && (
         <>
-          <path d="M102 84v8m13-22h10" strokeOpacity=".65" />
-          <rect x="89" y="57" width="26" height="26" rx="6" />
-          <rect x="125" y="57" width="26" height="26" rx="6" fill={orange} stroke={orange} />
-          <rect x="89" y="93" width="26" height="26" rx="6" stroke={orange} />
-          <circle cx="138" cy="106" r="13" />
+          <circle cx="62" cy="40" r="4" />
+          <rect x="70" y="92" width="34" height="32" rx="6" />
+          <rect x="118" y="68" width="34" height="56" rx="6" />
+          <rect x="166" y="44" width="34" height="80" rx="6" />
+          <path d="M216 92Q242 86 246 48M236 52l10-4 6 10" />
+          <Sparkle x={248} y={22} size={28} />
         </>
-      );
-    case "craft":
-      return (
+      )}
+      {kind === "portfolio" && (
         <>
-          <path d="M40 118h30m50-60h40" stroke={orange} strokeWidth="1" />
-          <path d="M40 118C70 118 80 58 120 58S160 118 200 118" />
-          <g fill={orange} stroke="none">
-            <circle cx="80" cy="58" r="3" />
-            <circle cx="160" cy="58" r="3" />
-            <circle cx="70" cy="118" r="3" />
-            <rect x="115" y="53" width="10" height="10" rx="2" />
-          </g>
-          <path fill="#1a1a1c" d="M37 115h6v6h-6zm160 0h6v6h-6z" />
+          <rect x="96" y="26" width="110" height="82" rx="10" transform="rotate(-8 151 67)" />
+          <rect x="104" y="32" width="110" height="82" rx="10" transform="rotate(5 159 73)" />
+          <rect x="100" y="28" width="120" height="88" rx="10" />
+          <circle cx="130" cy="60" r="9" />
+          <path d="M118 98 140 78 156 92 170 80 194 98M178 52h28m-28 12h20" />
+          <circle cx="240" cy="38" r="15" stroke={PINK} />
+          <path d="M233 38 238 43 247 33" stroke={PINK} />
         </>
-      );
-    case "delivery":
-      return (
-        <>
-          <path d="M19 106Q52 106 90 82" stroke={orange} strokeDasharray="3 5" strokeWidth="1" />
-          <path d="M120 50l29 17v34l-29 17-29-17V67Z M120 84v34" />
-          <path d="M91 67l29 17 29-17" stroke={orange} />
-        </>
-      );
-  }
-}
-
-export function TeachCardArt({ kind }: { kind: TeachArtKind }) {
-  const glow = `glow-${kind}`;
-  const fade = `fade-${kind}`;
-  return (
-    <svg viewBox="0 0 240 190" fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id={glow}>
-          <stop stopColor={orange} stopOpacity=".65" />
-          <stop offset=".32" stopColor={orange} stopOpacity=".27" />
-          <stop offset=".6" stopColor={orange} stopOpacity=".11" />
-          <stop offset="1" stopColor={orange} stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={fade} x2="0" y2="1">
-          <stop stopColor="#1a1a1c" stopOpacity="0" />
-          <stop offset=".85" stopColor="#1a1a1c" />
-        </linearGradient>
-      </defs>
-      <circle cx="120" cy="88" r="106" fill={`url(#${glow})`} />
-      <g stroke="white" strokeOpacity=".08">
-        <path d="M0 88h240M120 0v176" />
-        <circle cx="120" cy="88" r="101.5" />
-        <circle cx="120" cy="88" r="77.5" strokeDasharray="2 5" opacity=".75" />
-        <circle cx="120" cy="88" r={kind === "craft" ? 30 : 53.5} />
-      </g>
-      <path d="M14 18h12m-6-6v12m190-6h12m-6-6v12" stroke="white" strokeOpacity=".2" />
-      <circle cx="172" cy="30" r="3.5" fill={orange} style={{ filter: "drop-shadow(0 0 3px #fe8324)" }} />
-      <circle cx="78" cy="123" r="2.5" fill="white" />
-      <circle cx="210" cy="136" r="2" fill="white" opacity=".55" />
-      <g stroke="white" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
-        <TeachIcon kind={kind} />
-      </g>
-      <rect y="120" width="240" height="70" fill={`url(#${fade})`} />
+      )}
     </svg>
   );
 }

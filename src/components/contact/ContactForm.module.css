@@ -105,3 +105,77 @@
     padding: 40px;
   }
 }
+
+.form.brochure {
+  padding: 0;
+  --field-border: rgb(255 255 255 / 20%);
+  --field-bg: rgb(255 255 255 / 3%);
+}
+
+.brochure .row, .brochure .rowBottom {
+  gap: 24px;
+  margin-bottom: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.brochure :is(input, select) {
+  height: 56px;
+  min-width: 0;
+  font-size: 16px;
+}
+
+.brochure input::placeholder {
+  color: var(--uiux-soft);
+}
+
+.brochure label {
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.brochure label span {
+  color: #ff7878;
+}
+
+.brochure .privacy {
+  margin: 32px 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--uiux-soft);
+}
+
+.privacy a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.brochure .actions {
+  flex-flow: row wrap;
+  gap: 16px 24px;
+}
+
+.brochure .actions button {
+  font-size: 16px;
+}
+
+.brochure .note, .brochure .note p {
+  color: var(--uiux-soft);
+}
+
+.brochure .error {
+  order: 1;
+  width: 100%;
+  text-align: left;
+}
+
+@media (max-width: 639px) {
+  .brochure .row, .brochure .rowBottom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .brochure .privacy { margin: 20px 0; }
+  .brochure .actions button { width: 100%; }
+  .brochure .actions { justify-content: center; }
+}

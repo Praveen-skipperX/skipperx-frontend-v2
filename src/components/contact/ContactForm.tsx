@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import type { ContactFormValues } from "../../data/contact";
+import { Button } from "../ui/Button";
+import { FOOTER_LEGAL } from "../../data/footer";
 import { ContactButton } from "./ContactButton";
 import { PhoneField } from "./PhoneField";
 import { SelectField } from "./SelectField";
@@ -49,6 +51,7 @@ function ClockIcon() {
 }
 
 type ContactFormProps = {
+  brochure?: boolean;
   question?: string;
   defaultInterest?: string;
   submitLabel?: string;
@@ -56,11 +59,13 @@ type ContactFormProps = {
 };
 
 export function ContactForm({
+  brochure = false,
   question = "",
   defaultInterest = "",
   submitLabel = "Submit",
   onSuccess,
 }: ContactFormProps) {
+  const prefix = brochure ? "brochure" : "contact";
   const [values, setValues] = useState<ContactFormValues>({
     firstName: "",
     interest: defaultInterest,
@@ -109,15 +114,16 @@ export function ContactForm({
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate={false} aria-busy={submitting}>
+    <form className={brochure ? `${styles.form} ${styles.brochure}` : styles.form} onSubmit={onSubmit} noValidate={false} aria-busy={submitting}>
       <div className={styles.row}>
         <TextField
-          id="contact-first-name"
-          label="Full Name"
+          id={`${prefix}-first-name`}
+          label={brochure ? "Full name" : "Full Name"}
+          pattern={brochure ? ".*\\S.*" : undefined}
           type="text"
           name="firstName"
           autoComplete="name"
-          placeholder="Ranveer Singh"
+          placeholder={brochure ? "Enter your full name" : "Ranveer Singh"}
           required
           value={values.firstName}
           focused={focused === "firstName"}
@@ -128,8 +134,8 @@ export function ContactForm({
           onBlur={() => setFocused(null)}
         />
         <SelectField
-          id="contact-interest"
-          label="What would you like to enquire about?"
+          id={`${prefix}-interest`}
+          label={brochure ? "Enquiring about" : "What would you like to enquire about?"}
           value={values.interest}
           focused={focused === "interest"}
           onChange={(interest) => setValues({ ...values, interest })}
@@ -139,8 +145,8 @@ export function ContactForm({
       </div>
       <div className={styles.rowBottom}>
         <PhoneField
-          id="contact-phone"
-          label="Phone No."
+          id={`${prefix}-phone`}
+          label={brochure ? "Phone number" : "Phone No."}
           name="phone"
           placeholder="00000 00000"
           required
@@ -159,12 +165,12 @@ export function ContactForm({
           onBlur={() => setFocused(null)}
         />
         <TextField
-          id="contact-email"
-          label="E-mail"
+          id={`${prefix}-email`}
+          label={brochure ? "Email address" : "E-mail"}
           type="email"
           name="email"
           autoComplete="email"
-          placeholder="ranveersingh@email.com"
+          placeholder={brochure ? "name@email.com" : "ranveersingh@email.com"}
           required
           value={values.email}
           focused={focused === "email"}
@@ -175,8 +181,22 @@ export function ContactForm({
           onBlur={() => setFocused(null)}
         />
       </div>
+      {brochure && (
+        <p className={styles.privacy}>
+          By sending, you agree to our <a href={FOOTER_LEGAL[0].href}>Privacy Policy</a>.
+        </p>
+      )}
       <div className={styles.actions}>
-        <ContactButton disabled={submitting}>{submitting ? "Submitting…" : submitLabel}</ContactButton>
+        {brochure ? (
+          <Button type="submit" size="lg" disabled={submitting}>
+            {submitting ? "Submitting…" : submitLabel}
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M2 8h12M9 3l5 5-5 5" />
+            </svg>
+          </Button>
+        ) : (
+          <ContactButton disabled={submitting}>{submitting ? "Submitting…" : submitLabel}</ContactButton>
+        )}
         {error && <p className={styles.error} role="alert">{error}</p>}
         <div className={styles.note}>
           <ClockIcon />

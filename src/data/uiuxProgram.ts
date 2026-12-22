@@ -207,7 +207,7 @@ export const UIUX_FAQS = [
   },
   {
     q: "What are the fees and when does the next batch start?",
-    a: "Fees are ₹40,000. The next batch starts on 5 Jan 2027. Submit the form and the brochure downloads with the full 12-week plan.",
+    a: "Fees are ₹40,000. The next batch starts on 5 Jan 2027. Submit the form to view the full 12-week plan.",
   },
   {
     q: "Who can apply?",

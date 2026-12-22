@@ -1,0 +1,81 @@
+.fit {
+  position: relative;
+  width: min(100%, 700px);
+  aspect-ratio: 700 / 440;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+.stage {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 700px;
+  height: 440px;
+  transform-origin: 0 0;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage:focus-visible {
+  outline: 2px solid rgb(254 131 36 / 60%);
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+
+.card {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 240px;
+  height: 330px;
+  will-change: transform;
+}
+
+.float {
+  perspective: 760px;
+  animation: drift 5s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(-2.4px) rotate(-.21deg); }
+  50% { transform: translateY(2.4px) rotate(.21deg); }
+}
+
+.skin {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -10px rgb(0 0 0 / 28%);
+  backface-visibility: hidden;
+}
+
+.skin svg {
+  display: block;
+}
+
+.skin text[font-family="Space Grotesk"] {
+  font-family: var(--font-display);
+}
+
+.skin text[font-family="Poppins"] {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.dim, .sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dim {
+  background: black;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float { animation: none; }
+}
