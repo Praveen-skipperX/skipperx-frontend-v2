@@ -45,3 +45,21 @@ export const TESTIMONIAL_COMPANIES = [
   "Meesho",
   "PhonePe",
 ];
+
+export const HOME_VOICES = [
+  { ...TESTIMONIALS[0], avatar: "/student-voices/priya.png?v=925fdd9c" },
+  { ...TESTIMONIALS[1], avatar: "/student-voices/arjun.png?v=9fd36453" },
+  {
+    ...TESTIMONIALS[2],
+    quote: "I was working a 9-5 I hated. SkipperX’s Freelancing Pro track changed everything. Within 90 days of finishing, I had replaced my salary, and now I work 4 days a week and earn 2x more.",
+    avatar: "/student-voices/rahul.png?v=acc046e9",
+  },
+  {
+    name: "Ananya Rao",
+    role: "Cohort 2 Graduate",
+    track: "Innovators",
+    trackColor: "#00D4FF",
+    avatar: "/student-voices/ananya.png?v=d62a27f5",
+    quote: "I was in my final year and only knew theory. The weekly projects made me actually build things, and the mentor reviews cleaned up my work fast. I now have a portfolio I am not shy to share.",
+  },
+];

@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { TESTIMONIALS } from "../../data/testimonials";
+import { HOME_VOICES, TESTIMONIALS } from "../../data/testimonials";
 import { Section } from "../layout/Section";
 import { TestimonialCard } from "../testimonials/TestimonialCard";
 import styles from "./Testimonials.module.css";
@@ -37,6 +37,8 @@ function ChevronRightIcon() {
 }
 
 export function Testimonials({ id = "testimonials", header }: { id?: string; header?: ReactNode }) {
+  const home = id === "testimonials";
+  const [first, setFirst] = useState(0);
   const viewportRef = useRef<HTMLDivElement>(null);
   /* Duplicate so arrows can advance past the first set */
   const slides = [...TESTIMONIALS, ...TESTIMONIALS];
@@ -48,6 +50,10 @@ export function Testimonials({ id = "testimonials", header }: { id?: string; hea
   }
 
   function scrollByCard(direction: -1 | 1) {
+    if (home) {
+      setFirst((index) => (index + direction + HOME_VOICES.length) % HOME_VOICES.length);
+      return;
+    }
     const step = getStep();
     const max = Math.max(0, (slides.length - 1) * step);
     setOffset((current) => {
@@ -63,7 +69,7 @@ export function Testimonials({ id = "testimonials", header }: { id?: string; hea
 
   return (
     <Section id={id} className={styles.section}>
-      <div className={styles.inner}>
+      <div className={home ? styles.home : styles.inner}>
         {header ?? <div className={styles.header}>
           <motion.div
             className={styles.heading}
@@ -73,7 +79,7 @@ export function Testimonials({ id = "testimonials", header }: { id?: string; hea
             transition={{ duration: 0.5 }}
           >
             <p className={styles.kicker}>06 — Student Voices</p>
-            <h2 className={styles.title}>Don&apos;t take our word for it.</h2>
+            <h2 className={styles.title}>Don’t take our word for it.</h2>
           </motion.div>
           <motion.p
             className={styles.lede}
@@ -88,10 +94,35 @@ export function Testimonials({ id = "testimonials", header }: { id?: string; hea
           </motion.p>
         </div>}
 
-        {/*
-          Clip only — no overflow-x:auto scrollport, so vertical page
-          scroll is never trapped over this section.
-        */}
+        {home ? (
+          <div className={styles.voices} aria-live="polite">
+            {HOME_VOICES.map((_, i) => {
+              const item = HOME_VOICES[(first + i) % HOME_VOICES.length];
+              return (
+                <motion.article
+                  key={item.name}
+                  data-testimonial-card
+                  className={styles.voice}
+                  style={{ color: item.trackColor }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.25 }}
+                  layout="position"
+                >
+                  <span aria-hidden="true">“</span>
+                  <p>{item.quote}</p>
+                  <footer>
+                    <img src={item.avatar} width="48" height="48" alt="" />
+                    <div>
+                      <strong>{item.name}</strong>
+                      {item.role} · {item.track}
+                    </div>
+                  </footer>
+                </motion.article>
+              );
+            })}
+          </div>
+        ) : (
         <div className={styles.carousel} ref={viewportRef}>
           <div
             className={styles.track}
@@ -107,12 +138,14 @@ export function Testimonials({ id = "testimonials", header }: { id?: string; hea
           </div>
         </div>
 
+        )}
+
         <div className={styles.nav}>
           <button
             type="button"
             className={styles.navBtn}
             aria-label="Previous testimonial"
-            disabled={atStart}
+            disabled={!home && atStart}
             onClick={() => scrollByCard(-1)}
           >
             <ChevronLeftIcon />
@@ -121,7 +154,7 @@ export function Testimonials({ id = "testimonials", header }: { id?: string; hea
             type="button"
             className={styles.navBtn}
             aria-label="Next testimonial"
-            disabled={atEnd}
+            disabled={!home && atEnd}
             onClick={() => scrollByCard(1)}
           >
             <ChevronRightIcon />
