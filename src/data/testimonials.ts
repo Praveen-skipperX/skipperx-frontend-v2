@@ -46,7 +46,7 @@ export const TESTIMONIAL_COMPANIES = [
   "PhonePe",
 ];
 
-export const HOME_VOICES = [
+export const STUDENT_VOICES = [
   { ...TESTIMONIALS[0], avatar: "/student-voices/priya.png?v=925fdd9c" },
   { ...TESTIMONIALS[1], avatar: "/student-voices/arjun.png?v=9fd36453" },
   {
